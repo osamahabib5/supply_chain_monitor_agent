@@ -1,0 +1,32 @@
+# Requires Python 3.12 (pydantic-core has no wheel for 3.13+ yet)
+
+# FastAPI & Server
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+mangum>=0.17.0
+pydantic>=2.9.0
+pydantic-settings>=2.5.0
+
+# Database (Supabase PostgreSQL via asyncpg)
+asyncpg>=0.29.0
+
+# LLM Providers
+openai>=1.50.0
+anthropic>=0.34.0
+groq>=0.10.0
+httpx>=0.27.0
+
+# Utilities
+python-dotenv>=1.0.0
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.0
+tenacity>=9.0.0
+
+# Monitoring
+sentry-sdk>=2.14.0
+
+# Development
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+black>=24.8.0
+isort>=5.13.0

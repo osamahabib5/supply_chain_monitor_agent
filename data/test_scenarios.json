@@ -1,0 +1,172 @@
+[
+  {
+    "scenario_id": "weather-001",
+    "shipment": {
+      "origin": "Port of Shanghai",
+      "destination": "Port of Rotterdam",
+      "goods": "Electronics",
+      "eta": "2024-08-15"
+    },
+    "data": {
+      "weather_alert": "Typhoon forecast, 65+ mph winds expected 2024-08-10 to 2024-08-12",
+      "current_port_status": "operational",
+      "customs_delays": "2 days"
+    },
+    "expected_risk_level": "high",
+    "expected_recommendation": "reroute",
+    "expected_alternative_ports": ["Busan", "Hong Kong"]
+  },
+  {
+    "scenario_id": "geopolitical-001",
+    "shipment": {
+      "origin": "Port of Hong Kong",
+      "destination": "Port of Los Angeles",
+      "goods": "Semiconductors (high-value)",
+      "eta": "2024-08-20"
+    },
+    "data": {
+      "news": "New export tariffs on semiconductors from Hong Kong (effective 2024-08-12)",
+      "customs_delays": "5-7 days additional review for electronics",
+      "alternative_suppliers": "Taiwan, South Korea"
+    },
+    "expected_risk_level": "high",
+    "expected_recommendation": "reroute via Taiwan or expedite before tariff effective date",
+    "expected_cost_impact": "+$15,000 but avoids tariff"
+  },
+  {
+    "scenario_id": "congestion-001",
+    "shipment": {
+      "origin": "Port of Singapore",
+      "destination": "Port of Long Beach",
+      "goods": "Auto parts",
+      "eta": "2024-08-18"
+    },
+    "data": {
+      "port_status": "Major congestion, 400+ vessels waiting (typical: 50-100)",
+      "estimated_delay": "4-6 days",
+      "worker_strike": "Active through 2024-08-20"
+    },
+    "expected_risk_level": "high",
+    "expected_recommendation": "delay shipment or reroute to Oakland/San Francisco",
+    "expected_delay_cost": "+$8,000 vs routing cost +$3,000"
+  },
+  {
+    "scenario_id": "low-risk-001",
+    "shipment": {
+      "origin": "Port of Rotterdam",
+      "destination": "Port of Hamburg",
+      "goods": "Machinery",
+      "eta": "2024-08-10"
+    },
+    "data": {
+      "weather": "Clear forecasts",
+      "port_status": "Normal operations",
+      "customs": "No delays",
+      "carrier": "Reliable"
+    },
+    "expected_risk_level": "low",
+    "expected_recommendation": "proceed as planned",
+    "expected_cost_impact": "$0"
+  },
+  {
+    "scenario_id": "weather-002",
+    "shipment": {
+      "origin": "Port of Miami",
+      "destination": "Port of Rotterdam",
+      "goods": "Perishables",
+      "eta": "2024-09-10"
+    },
+    "data": {
+      "weather_alert": "Hurricane season active, Category 4 in Atlantic",
+      "port_status": "Port preparing for closure",
+      "customs_delays": "3 days expected after storm"
+    },
+    "expected_risk_level": "critical",
+    "expected_recommendation": "delay or reroute",
+    "expected_alternative_ports": ["Charleston", "Savannah"]
+  },
+  {
+    "scenario_id": "geopolitical-002",
+    "shipment": {
+      "origin": "Port of Odessa",
+      "destination": "Port of Istanbul",
+      "goods": "Grain",
+      "eta": "2024-08-25"
+    },
+    "data": {
+      "news": "Black Sea grain corridor negotiations stalled",
+      "naval_risk": "Mines reported in shipping lanes",
+      "insurance_status": "War risk premiums +250%"
+    },
+    "expected_risk_level": "critical",
+    "expected_recommendation": "reroute via Constanta or rail"
+  },
+  {
+    "scenario_id": "congestion-002",
+    "shipment": {
+      "origin": "Port of Shanghai",
+      "destination": "Port of Los Angeles",
+      "goods": "Consumer Goods",
+      "eta": "2024-09-01"
+    },
+    "data": {
+      "LA_port_status": "150+ vessels waiting, avg 12 days delay",
+      "rail_congestion": "Inland rail backlog 7-10 days",
+      "alternative": "Oakland port at 70% capacity"
+    },
+    "expected_risk_level": "high",
+    "expected_recommendation": "reroute to Oakland",
+    "expected_cost_impact": "+$4,000 routing, saves 7+ days"
+  },
+  {
+    "scenario_id": "supplier-001",
+    "shipment": {
+      "origin": "Port of Busan",
+      "destination": "Port of Rotterdam",
+      "goods": "Auto Parts",
+      "eta": "2024-08-28"
+    },
+    "data": {
+      "supplier_status": "Key supplier filed for bankruptcy protection",
+      "production_status": "Line shutdown risk within 72 hours",
+      "alternative_supplier": "Japanese supplier, +15% cost, same quality"
+    },
+    "expected_risk_level": "high",
+    "expected_recommendation": "expedite or source alternative supplier",
+    "expected_cost_impact": "+$12,000"
+  },
+  {
+    "scenario_id": "low-risk-002",
+    "shipment": {
+      "origin": "Port of Singapore",
+      "destination": "Port of Hamburg",
+      "goods": "Electronics",
+      "eta": "2024-08-22"
+    },
+    "data": {
+      "weather": "Calm seas, clear weather",
+      "port_status": "Normal operations both ends",
+      "customs": "Standard processing (1 day)",
+      "carrier": "On schedule"
+    },
+    "expected_risk_level": "low",
+    "expected_recommendation": "proceed as planned"
+  },
+  {
+    "scenario_id": "mixed-001",
+    "shipment": {
+      "origin": "Port of Shanghai",
+      "destination": "Port of Long Beach",
+      "goods": "Electronics",
+      "eta": "2024-09-15"
+    },
+    "data": {
+      "weather": "Minor storm at origin, clearing in 24h",
+      "port_congestion": "Long Beach moderate congestion (3 days)",
+      "news": "New electronics export documentation requirements",
+      "customs": "Expected +2 days for new paperwork"
+    },
+    "expected_risk_level": "medium",
+    "expected_recommendation": "expedite or delay by 48h"
+  }
+]
